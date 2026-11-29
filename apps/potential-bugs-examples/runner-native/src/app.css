@@ -1,0 +1,17 @@
+/* Uses the exact same Tailwind + MasonKit setup as upstream apps/native/src/app.css */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';
+
+@source '../..';
+@source '.';
+
+@custom-variant dark (&:is(.ns-dark *));
+
+Scroll {
+  height: 100%;
+  width: 100%;
+}
+
+button {
+  text-align: center;
+}

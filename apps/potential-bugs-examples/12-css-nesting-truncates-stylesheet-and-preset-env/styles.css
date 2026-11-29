@@ -1,0 +1,23 @@
+/* One native CSS nested rule — left unflattened by `tailwindcssPostcss({ optimize: false })` */
+.repro12-nested-trigger {
+  padding: 8px;
+  .repro12-inner {
+    color: #ef4444;
+  }
+}
+
+/* Everything AFTER the nested rule below is silently dropped by NativeScript's CSS parser */
+.repro12-after-nesting {
+  background-color: #16a34a;
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Modern oklch() color function */
+.repro12-oklch {
+  background-color: oklch(0.88 0.2 125);
+  color: #0a0c0a;
+  padding: 12px;
+  border-radius: 8px;
+}

@@ -17,7 +17,12 @@
     "android": "pnpm --filter @ns-effect-ui/native android",
     "macos": "pnpm --filter @ns-effect-ui/macos start",
     "windows": "pnpm --filter @ns-effect-ui/windows start",
-    "linux": "pnpm --filter @ns-effect-ui/linux start"
+    "linux": "pnpm --filter @ns-effect-ui/linux start",
+    "repro:web": "pnpm --filter @ns-effect-ui/repro-web dev",
+    "repro:build:web": "pnpm --filter @ns-effect-ui/repro-web build",
+    "repro:ios": "pnpm --filter @ns-effect-ui/repro-native ios",
+    "repro:test": "vitest run --config apps/potential-bugs-examples/vitest.config.ts",
+    "repro:check": "tsc -p apps/potential-bugs-examples/tsconfig.json && pnpm --filter @ns-effect-ui/repro-web check && pnpm --filter @ns-effect-ui/repro-native check"
   },
   "dependencies": {
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@5cb34b2",

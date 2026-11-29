@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@source '../..';
+@source '.';
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
