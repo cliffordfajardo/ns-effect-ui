@@ -27,7 +27,7 @@ REPRO=01 pnpm repro:ios   # fails: mount TypeError / drawer never opens
 ## Expected vs Actual
 
 - **Expected:** Drawer opens cleanly on tap, closes on **Done**, and `ScrollArea` mounts without throwing.
-- **Actual:** Mount throws `TypeError` (`ownerDocument` / `getRootNode` undefined) under `runsMounts: true`; with `runsMounts: false`, `model.open` flips to `true` but no `<dialog>` is presented because `popoverOpen` is ignored.
+- **Actual (verified on iOS Simulator):** Under stock `runsMounts: true`, tapping **Open ui-kit Drawer** updates `open=true`, throws in the DOM mount, removes the entire `Drawer` subtree (including its trigger button) from the native view tree, and never opens a drawer. Tapping **Mount ui-kit ScrollArea** flips the button to **Hide ScrollArea** and renders nothing because `ScrollArea` mounts fail the subtree. With `runsMounts: false`, `model.open` flips to `true` but no `<dialog>` is presented because `popoverOpen` is ignored.
 
 ## Environment
 

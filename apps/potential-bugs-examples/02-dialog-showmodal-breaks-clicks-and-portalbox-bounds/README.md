@@ -22,7 +22,9 @@ REPRO=02 pnpm repro:ios   # fails: dialog renders visibly, but "Tap Me (+1)" & "
 ## Expected vs Actual
 
 - **Expected:** Tapping **Tap Me (+1)** increments the counter; **Close** closes the dialog.
-- **Actual (iOS):** Dialog content draws visibly, but taps on inner buttons never dispatch `'click'`.
+- **Actual (verified on iOS Simulator):**
+  1. **Plain `<dialog open="modal">`:** `showModal()` (`IOS_OVER_FULL_SCREEN`) renders with no scrim and positions the dialog card clipped halfway off the bottom-right corner of the screen — **Tap Me (+1)** and **Close** are pushed off-screen/unreachable (and absent from the main window accessibility tree). Even when sized/positioned on screen inside `showModal()`, MasonKit `'click'` listeners registered on children in the original tree fail to fire.
+  2. **`0×0` `portalBox` `<dialog>`:** `width:0;height:0;overflow:visible` collapses the modal so nothing renders visibly on screen, and taps pass straight through to the underlying page (and when rendered in an inline overlay with `clipsToBounds = false`, iOS `UIView.hitTest(_:with:)` still rejects all taps outside the `0×0` parent frame).
 
 ## Environment
 
